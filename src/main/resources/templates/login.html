@@ -9,15 +9,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
-<body>
+<body style="background: linear-gradient(135deg, #1e2a3b 0%, #1a56db 100%); min-height: 100vh;">
 <div class="min-vh-100 d-flex align-items-center justify-content-center" style="padding: 2rem 1rem;">
     <div class="w-100" style="max-width: 460px;">
 
         <!-- Logo & Brand -->
         <div class="text-center mb-4">
             <div class="auth-logo">🏦</div>
-            <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
-            <p style="color: var(--text-secondary);">Sign in to your banking account</p>
+            <h1 class="h3 fw-bold mb-1" style="color: #ffffff;">Welcome Back</h1>
+            <p style="color: rgba(255,255,255,0.7);">Sign in to your banking account</p>
         </div>
 
         <!-- Login Card -->
@@ -41,7 +41,7 @@
                 <div class="mb-4">
                     <label for="username" class="form-label-custom">Username</label>
                     <div class="input-group">
-                        <span class="input-group-text" style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                        <span class="input-group-text">
                             <i class="bi bi-person"></i>
                         </span>
                         <input type="text"
@@ -50,8 +50,7 @@
                                class="form-control form-control-custom"
                                placeholder="Enter your username"
                                required
-                               autocomplete="username"
-                               style="border-left: none;">
+                               autocomplete="username">
                     </div>
                 </div>
 
@@ -61,7 +60,7 @@
                         <label for="password" class="form-label-custom mb-0">Password</label>
                     </div>
                     <div class="input-group">
-                        <span class="input-group-text" style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                        <span class="input-group-text">
                             <i class="bi bi-lock"></i>
                         </span>
                         <input type="password"
@@ -70,13 +69,11 @@
                                class="form-control form-control-custom"
                                placeholder="Enter your password"
                                required
-                               autocomplete="current-password"
-                               style="border-left: none; border-right: none;">
+                               autocomplete="current-password">
                         <button type="button"
                                 class="input-group-text btn"
                                 id="togglePassword"
-                                onclick="togglePasswordVisibility()"
-                                style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                                onclick="togglePasswordVisibility()">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
@@ -89,32 +86,32 @@
 
             </form>
 
-            <hr style="border-color: var(--dark-border); margin: 1.5rem 0;">
+            <hr class="my-3">
 
             <div class="text-center">
-                <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">
+                <p class="mb-0" style="color: var(--text-muted); font-size: 0.875rem;">
                     Don't have an account?
-                    <a th:href="@{/register}" style="color: var(--primary-light); font-weight: 600; text-decoration: none;">
+                    <a th:href="@{/register}" style="color: var(--primary); font-weight: 600; text-decoration: none;">
                         Register here <i class="bi bi-arrow-right"></i>
                     </a>
                 </p>
             </div>
 
             <!-- Admin Info Box -->
-            <div class="mt-4 p-3 rounded-3" style="background: rgba(79,70,229,0.08); border: 1px solid rgba(79,70,229,0.2);">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-shield-lock-fill text-primary"></i>
-                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">ADMIN ACCESS</span>
+            <div class="mt-4 p-3 rounded" style="background: #eff6ff; border: 1px solid #bfdbfe;">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-shield-lock-fill" style="color: var(--primary);"></i>
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); letter-spacing: 0.05em;">ADMIN ACCESS</span>
                 </div>
-                <div style="font-size: 0.82rem; color: var(--text-muted);">
-                    Username: <code style="color: #a5b4fc;">admin</code> &nbsp;|&nbsp;
-                    Password: <code style="color: #a5b4fc;">admin123</code>
+                <div style="font-size: 0.82rem; color: var(--text-body);">
+                    Username: <code>admin</code> &nbsp;|&nbsp;
+                    Password: <code>admin123</code>
                 </div>
             </div>
         </div>
 
-        <div class="text-center mt-4" style="color: var(--text-muted); font-size: 0.8rem;">
-            <a th:href="@{/}" style="color: var(--text-muted); text-decoration: none;">
+        <div class="text-center mt-4" style="font-size: 0.8rem;">
+            <a th:href="@{/}" style="color: rgba(255,255,255,0.6); text-decoration: none;">
                 <i class="bi bi-arrow-left me-1"></i>Back to Home
             </a>
         </div>
