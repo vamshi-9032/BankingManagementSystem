@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Banking Management System</title>
+    <meta name="description" content="Secure login to your Banking Management System account.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="padding: 2rem 1rem;">
+    <div class="w-100" style="max-width: 460px;">
+
+        <!-- Logo & Brand -->
+        <div class="text-center mb-4">
+            <div class="auth-logo">🏦</div>
+            <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
+            <p style="color: var(--text-secondary);">Sign in to your banking account</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="auth-card">
+
+            <!-- Flash: Success (from registration) -->
+            <div th:if="${successMsg}" class="alert alert-custom-success alert-auto-dismiss mb-4 d-flex align-items-start gap-2">
+                <i class="bi bi-check-circle-fill mt-1"></i>
+                <span th:text="${successMsg}"></span>
+            </div>
+
+            <!-- Flash: Error (from login failure) -->
+            <div th:if="${errorMsg}" class="alert alert-custom-danger alert-auto-dismiss mb-4 d-flex align-items-start gap-2">
+                <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                <span th:text="${errorMsg}"></span>
+            </div>
+
+            <form th:action="@{/login}" method="post" data-loading id="loginForm">
+
+                <!-- Username -->
+                <div class="mb-4">
+                    <label for="username" class="form-label-custom">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               class="form-control form-control-custom"
+                               placeholder="Enter your username"
+                               required
+                               autocomplete="username"
+                               style="border-left: none;">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="password" class="form-label-custom mb-0">Password</label>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="form-control form-control-custom"
+                               placeholder="Enter your password"
+                               required
+                               autocomplete="current-password"
+                               style="border-left: none; border-right: none;">
+                        <button type="button"
+                                class="input-group-text btn"
+                                id="togglePassword"
+                                onclick="togglePasswordVisibility()"
+                                style="background: rgba(255,255,255,0.06); border-color: var(--dark-border); color: var(--text-muted);">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary-custom w-100 mb-3" id="loginBtn">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </button>
+
+            </form>
+
+            <hr style="border-color: var(--dark-border); margin: 1.5rem 0;">
+
+            <div class="text-center">
+                <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">
+                    Don't have an account?
+                    <a th:href="@{/register}" style="color: var(--primary-light); font-weight: 600; text-decoration: none;">
+                        Register here <i class="bi bi-arrow-right"></i>
+                    </a>
+                </p>
+            </div>
+
+            <!-- Admin Info Box -->
+            <div class="mt-4 p-3 rounded-3" style="background: rgba(79,70,229,0.08); border: 1px solid rgba(79,70,229,0.2);">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-shield-lock-fill text-primary"></i>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">ADMIN ACCESS</span>
+                </div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">
+                    Username: <code style="color: #a5b4fc;">admin</code> &nbsp;|&nbsp;
+                    Password: <code style="color: #a5b4fc;">admin123</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4" style="color: var(--text-muted); font-size: 0.8rem;">
+            <a th:href="@{/}" style="color: var(--text-muted); text-decoration: none;">
+                <i class="bi bi-arrow-left me-1"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/script.js}"></script>
+<script>
+function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+    } else {
+        pwdInput.type = 'password';
+        icon.className = 'bi bi-eye';
+    }
+}
+</script>
+</body>
+</html>

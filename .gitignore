@@ -1,0 +1,30 @@
+# Maven build output
+target/
+*.jar
+*.war
+*.class
+
+# Eclipse IDE files
+.classpath
+.project
+.settings/
+.factorypath
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Spring Boot / Application secrets (keep application.properties but exclude secrets if needed)
+# Uncomment below if you want to hide DB credentials:
+# src/main/resources/application.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Management System - Secure Banking for Everyone</title>
+    <meta name="description" content="A modern, secure banking system with easy account management, transfers, and statements.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <span class="brand-icon">🏦</span>BankingMS
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/login}"><i class="bi bi-box-arrow-in-right"></i>Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-primary-custom" th:href="@{/register}" style="padding: 0.5rem 1.25rem;">
+                        <i class="bi bi-person-plus me-1"></i>Open Account
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═════════════════════════════ -->
+<section class="hero-section" style="padding-top: 80px;">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="mb-3">
+                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill">
+                        <i class="bi bi-shield-check me-1"></i>Secure & Trusted Banking
+                    </span>
+                </div>
+                <h1 class="display-4 fw-800 mb-4 lh-1" style="font-weight:800; font-size: 3.5rem;">
+                    Your Money,<br>
+                    <span class="text-gradient">Your Control.</span>
+                </h1>
+                <p class="lead mb-5" style="color: var(--text-secondary); font-size: 1.1rem; max-width: 520px;">
+                    Experience modern banking with instant transfers, real-time statements,
+                    and bank-grade security — all from your browser.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a th:href="@{/register}" class="btn btn-primary-custom btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Open Free Account
+                    </a>
+                    <a th:href="@{/login}" class="btn btn-outline-custom btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                </div>
+                <!-- Trust Badges -->
+                <div class="d-flex gap-4 mt-5 flex-wrap">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-success" style="font-size: 1.5rem;"><i class="bi bi-shield-lock-fill"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">SECURITY</div>
+                            <div style="font-size: 0.85rem; font-weight: 600;">Bank-Grade SSL</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-warning" style="font-size: 1.5rem;"><i class="bi bi-lightning-charge-fill"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">SPEED</div>
+                            <div style="font-size: 0.85rem; font-weight: 600;">Instant Transfers</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-info" style="font-size: 1.5rem;"><i class="bi bi-clock-history"></i></div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">AVAILABILITY</div>
+                            <div style="font-size: 0.85rem; font-weight: 600;">24/7 Access</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="float-animation ms-auto" style="max-width: 480px;">
+                    <!-- Mock Dashboard Card -->
+                    <div class="card-custom p-4 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">TOTAL BALANCE</span>
+                            <span class="badge badge-custom badge-active">● Active</span>
+                        </div>
+                        <div class="display-6 fw-bold text-gradient mb-1">₹2,45,890.00</div>
+                        <div style="color: var(--text-muted); font-size: 0.85rem;">A/C: 8842310076</div>
+                    </div>
+                    <!-- Quick Stats -->
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-value text-success">₹12,500</div>
+                                <div class="stat-label">This Month Credit</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card">
+                                <div class="stat-icon">📤</div>
+                                <div class="stat-value text-danger">₹4,200</div>
+                                <div class="stat-label">This Month Debit</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ FEATURES ══════════════════════════════ -->
+<section class="py-5" style="background: rgba(15,23,42,0.5);">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Everything You Need</h2>
+            <p style="color: var(--text-secondary);">Powerful features built for modern banking</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-custom p-4 h-100">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💸</div>
+                    <h5 class="fw-bold">Instant Transfers</h5>
+                    <p style="color: var(--text-secondary); margin: 0;">Send money to any account instantly with real-time balance updates.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom p-4 h-100">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">📊</div>
+                    <h5 class="fw-bold">Detailed Statements</h5>
+                    <p style="color: var(--text-secondary); margin: 0;">View mini or full transaction history with dates, types, and balances.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-custom p-4 h-100">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔐</div>
+                    <h5 class="fw-bold">Secure Access</h5>
+                    <p style="color: var(--text-secondary); margin: 0;">Spring Security with BCrypt encryption and role-based access control.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <p class="mb-0">© 2025 <strong>Banking Management System</strong> · Built with Spring Boot 3 &amp; Thymeleaf</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>
